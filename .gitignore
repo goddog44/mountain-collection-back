@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Environment
+.env
+
+# Docker
+*.ctl
+*.sock
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
