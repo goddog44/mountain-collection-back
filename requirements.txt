@@ -4,3 +4,5 @@ gunicorn
 djangorestframework
 djangorestframework-simplejwt
 django-cors-headers
+django-environ
+whitenoise

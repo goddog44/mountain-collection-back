@@ -1,8 +1,10 @@
-version: "3.9"
-
 services:
   db:
     image: postgres:15
+    networks:
+      mc_network:
+        aliases:
+          - db
     ports:
       - "5433:5432"
     volumes:
@@ -15,6 +17,8 @@ services:
   web:
     build: .
     command: gunicorn mc_backend.wsgi:application --bind 0.0.0.0:8000
+    networks:
+      - mc_network
     volumes:
       - .:/code
     ports:
@@ -22,12 +26,25 @@ services:
     depends_on:
       - db
     environment:
-      - DEBUG=1
-      - DB_NAME=django_db
-      - DB_USER=django_user
-      - DB_PASSWORD=django_password
-      - DB_HOST=db
-      - DB_PORT=5432
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1,web
+      CORS_ALLOW_ALL_ORIGINS: "True"
+
+      DB_NAME: django_db
+      DB_USER: django_user
+      DB_PASSWORD: django_password
+      DB_HOST: db
+      DB_PORT: 5432
+
+      # Superuser auto creation
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_EMAIL: admin@jordan.com
+      DJANGO_SUPERUSER_PASSWORD: admin123
 
 volumes:
   postgres_data:
+
+
+networks:
+  mc_network:
+    driver: bridge
